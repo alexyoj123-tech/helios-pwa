@@ -1,0 +1,58 @@
+{
+  "name": "Helios Media · Vendedores",
+  "short_name": "Helios",
+  "description": "App de seguimiento de ventas para vendedores y supervisores de Helios Media",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#1F4E79",
+  "background_color": "#1F4E79",
+  "lang": "es-GT",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver mis ventas del mes",
+      "short_name": "Mis ventas",
+      "description": "Resumen mensual y bonos",
+      "url": "./index.html#resumen",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ver ranking",
+      "short_name": "Ranking",
+      "description": "Posición de los mejores vendedores",
+      "url": "./index.html#ranking",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

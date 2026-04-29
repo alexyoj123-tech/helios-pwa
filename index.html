@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1F4E79">
+<meta name="application-name" content="Helios Vendedores">
+<meta name="apple-mobile-web-app-title" content="Helios">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Helios Media · Vendedores</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --navy:#1F4E79; --blue:#2E75B6; --gold:#F39C12; --green:#2E7D32;
+  --light:#F4F8FB; --gray:#E0E0E0; --darkgray:#666;
+  --bg:#FFFFFF; --text:#1A1A1A; --shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--light); color: var(--text);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  min-height: 100vh;
+}
+.app { max-width: 480px; margin: 0 auto; min-height:100vh; background: var(--bg); }
+
+/* Mejor experiencia en Windows / monitores grandes */
+@media (min-width: 768px) {
+  body { background: linear-gradient(135deg, #E8F0F7, #F4F8FB); }
+  .app { max-width: 640px; margin: 24px auto; min-height: calc(100vh - 48px);
+         border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(31,78,121,0.15); }
+}
+@media (min-width: 1200px) {
+  .app { max-width: 720px; }
+}
+
+/* Botón de instalación que aparece cuando el navegador detecta installable */
+#install-btn {
+  display: none;
+  position: fixed; top: 16px; right: 16px;
+  background: var(--gold); color: white; border: none;
+  padding: 10px 16px; border-radius: 24px; font-size: 13px;
+  font-weight: 600; cursor: pointer; z-index: 200;
+  box-shadow: 0 4px 12px rgba(243,156,18,0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+#install-btn.show { display: block; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: white; padding: 20px 16px 16px; box-shadow: var(--shadow);
+}
+header h1 { font-size: 20px; font-weight: 700; }
+header .sub { font-size: 13px; opacity:0.85; margin-top:4px; }
+header .badge {
+  display:inline-block; background: rgba(255,255,255,0.2);
+  padding:4px 10px; border-radius:12px; font-size:11px; margin-top:8px;
+}
+.content { padding: 16px; }
+.card {
+  background: white; border-radius:14px; padding:16px; margin-bottom:14px;
+  box-shadow: var(--shadow);
+}
+.card h3 { font-size:14px; color:var(--darkgray); text-transform:uppercase;
+  letter-spacing:0.5px; margin-bottom:8px; font-weight:600; }
+.big-number { font-size: 36px; font-weight:800; color: var(--navy); }
+.big-number.gold { color: var(--gold); }
+.big-number.green { color: var(--green); }
+.subtitle { font-size:13px; color:var(--darkgray); margin-top:4px; }
+.row { display:flex; justify-content:space-between; padding:12px 0;
+  border-bottom: 1px solid var(--gray); font-size:14px; }
+.row:last-child { border-bottom:none; }
+.row .label { color: var(--darkgray); }
+.row .value { font-weight:600; }
+
+.progress {
+  background: var(--gray); border-radius:8px; height:14px;
+  overflow:hidden; margin-top:10px; position:relative;
+}
+.progress-fill {
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  height:100%; transition:width 0.4s ease; border-radius:8px;
+}
+.progress-text {
+  position:absolute; left:0; right:0; top:0; bottom:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn {
+  background: var(--navy); color: white; border:none; padding: 14px 20px;
+  border-radius: 10px; font-size: 15px; font-weight:600; cursor:pointer;
+  width: 100%; transition: background 0.2s;
+}
+.btn:active { background: var(--blue); }
+.btn.secondary { background: var(--gray); color: var(--text); }
+.btn.gold { background: var(--gold); }
+
+input {
+  width: 100%; padding: 14px; border: 2px solid var(--gray);
+  border-radius: 10px; font-size: 16px; margin-bottom: 14px;
+  background: white; -webkit-appearance: none;
+}
+input:focus { outline:none; border-color: var(--blue); }
+
+.tabs {
+  display:flex; background: white; border-bottom: 2px solid var(--gray);
+  position: sticky; top: 0; z-index: 10;
+}
+.tab {
+  flex:1; text-align:center; padding: 14px 8px; font-size:13px;
+  font-weight:600; color: var(--darkgray); cursor:pointer;
+  border-bottom: 3px solid transparent; transition: all 0.2s;
+}
+.tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+.list-item {
+  background:white; border-radius:10px; padding:12px 14px; margin-bottom:8px;
+  display:flex; justify-content:space-between; align-items:center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.list-item .info { flex:1; }
+.list-item .info .name { font-weight:600; font-size:14px; }
+.list-item .info .meta { font-size:12px; color: var(--darkgray); margin-top:2px; }
+.list-item .amount { font-weight:700; color: var(--green); }
+.list-item.medal-1 { background: linear-gradient(90deg, #FFF8DC, white); }
+.list-item.medal-2 { background: linear-gradient(90deg, #F5F5F5, white); }
+.list-item.medal-3 { background: linear-gradient(90deg, #FFE4C4, white); }
+
+.banner {
+  background: linear-gradient(135deg, var(--gold), #FFB347);
+  color: white; padding: 14px 16px; border-radius:12px; margin-bottom:14px;
+  font-size:14px; font-weight:500;
+}
+.banner.green { background: linear-gradient(135deg, var(--green), #66BB6A); }
+
+.empty { text-align:center; padding:40px 20px; color: var(--darkgray); }
+.empty .icon { font-size:48px; margin-bottom: 12px; }
+
+.toast {
+  position: fixed; bottom: 24px; left:50%; transform: translateX(-50%);
+  background: var(--navy); color:white; padding:12px 20px; border-radius:24px;
+  font-size:14px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index:1000;
+  animation: slide 3s ease;
+}
+@keyframes slide {
+  0% { opacity:0; transform: translate(-50%, 30px); }
+  10%, 90% { opacity:1; transform: translate(-50%, 0); }
+  100% { opacity:0; transform: translate(-50%, -10px); }
+}
+
+#login-screen {
+  position: fixed; inset:0; background: linear-gradient(135deg, var(--navy), var(--blue));
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding: 24px; z-index: 100;
+}
+#login-screen.hidden { display:none; }
+#login-screen .logo { font-size: 56px; margin-bottom: 12px; }
+#login-screen h1 { color:white; font-size: 28px; margin-bottom: 4px; text-align:center; }
+#login-screen p { color: rgba(255,255,255,0.85); margin-bottom: 28px; text-align:center; font-size:14px;}
+#login-form { background: white; border-radius:16px; padding:24px; width:100%; max-width:340px; }
+.role-btns { display:flex; gap:8px; margin-bottom:16px; }
+.role-btn {
+  flex:1; padding:10px; border:2px solid var(--gray); background:white;
+  border-radius:10px; font-weight:600; font-size:14px; cursor:pointer;
+}
+.role-btn.active { border-color: var(--navy); background: var(--light); color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- Botón de instalar (aparece automáticamente en navegadores compatibles) -->
+<button id="install-btn" title="Instalar app">📲 Instalar app</button>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="logo">🎯</div>
+  <h1>Helios Media</h1>
+  <p>App de seguimiento para vendedores y supervisores</p>
+  <div id="login-form">
+    <div class="role-btns">
+      <button class="role-btn active" data-role="vendedor">Vendedor</button>
+      <button class="role-btn" data-role="admin">Admin</button>
+    </div>
+    <div id="vendedor-login">
+      <input type="text" id="nombre" placeholder="Tu nombre completo" autocomplete="off">
+      <input type="text" id="pin" placeholder="PIN de 6 dígitos" maxlength="6" inputmode="numeric">
+    </div>
+    <div id="admin-login" style="display:none;">
+      <input type="password" id="admin-pass" placeholder="Contraseña de administrador">
+    </div>
+    <button class="btn" id="btn-login">Entrar</button>
+    <p style="text-align:center; font-size:12px; color:var(--darkgray); margin-top:16px;">
+      Sin PIN? Pedíselo al administrador.
+    </p>
+  </div>
+</div>
+
+<!-- VENDEDOR APP -->
+<div id="vendedor-app" class="app" style="display:none;">
+  <header>
+    <h1 id="v-saludo">Hola, vendedor</h1>
+    <div class="sub" id="v-sub">Acumulado del mes</div>
+    <div class="badge" id="v-badge">Cargando...</div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="resumen">📊 Resumen</div>
+    <div class="tab" data-tab="historial">📅 Historial</div>
+    <div class="tab" data-tab="ranking">🏆 Ranking</div>
+  </div>
+
+  <div class="content">
+    <div id="tab-resumen">
+      <div class="card">
+        <h3>Ventas del mes</h3>
+        <div class="big-number" id="v-ventas">0</div>
+        <div class="subtitle" id="v-progreso">Te faltan <b>100</b> para el bono Bronce 💪</div>
+        <div class="progress">
+          <div class="progress-fill" id="v-bar" style="width: 0%"></div>
+          <div class="progress-text" id="v-bartext">0 / 100</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💰 Ganancia acumulada</h3>
+        <div class="big-number gold" id="v-pago">Q0</div>
+        <div class="row">
+          <span class="label">Comisiones</span>
+          <span class="value" id="v-comision">Q0</span>
+        </div>
+        <div class="row">
+          <span class="label">Bono mensual</span>
+          <span class="value" id="v-bono">Q0</span>
+        </div>
+        <div class="row">
+          <span class="label">Bono semanal top</span>
+          <span class="value" id="v-bonosem">Q0</span>
+        </div>
+      </div>
+
+      <div class="banner" id="v-banner">
+        🚀 Si llegás a 200 ventas este mes ganás <b>Q1,500 extra</b> + tu sueldo total supera los Q6,000.
+      </div>
+
+      <div class="card">
+        <h3>Esta semana</h3>
+        <div class="row">
+          <span class="label">Ventas semana</span>
+          <span class="value" id="v-vsem">0</span>
+        </div>
+        <div class="row">
+          <span class="label">Mi posición</span>
+          <span class="value" id="v-pos">--</span>
+        </div>
+        <div class="row">
+          <span class="label">Líder semanal</span>
+          <span class="value" id="v-lider">--</span>
+        </div>
+      </div>
+
+      <button class="btn secondary" id="v-logout">Cerrar sesión</button>
+    </div>
+
+    <div id="tab-historial" style="display:none;">
+      <div id="v-historial-list"></div>
+    </div>
+
+    <div id="tab-ranking" style="display:none;">
+      <div id="v-ranking-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="admin-app" class="app" style="display:none;">
+  <header style="background: linear-gradient(135deg, #1A1A2E, #16213E);">
+    <h1>👑 Panel Admin</h1>
+    <div class="sub">Vista completa del sistema</div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="dashboard">📊 Dashboard</div>
+    <div class="tab" data-tab="vendedores">👥 Equipo</div>
+    <div class="tab" data-tab="ventas">💰 Ventas</div>
+  </div>
+
+  <div class="content">
+    <div id="tab-dashboard">
+      <div class="card">
+        <h3>Ingreso del mes</h3>
+        <div class="big-number gold" id="a-ingreso">Q0</div>
+        <div class="subtitle" id="a-subingreso">0 ventas</div>
+      </div>
+      <div class="card">
+        <h3>Ganancia neta</h3>
+        <div class="big-number green" id="a-neta">Q0</div>
+        <div class="subtitle">Después de comisiones</div>
+      </div>
+      <div class="card">
+        <h3>Comisiones a pagar</h3>
+        <div class="big-number" id="a-comisiones">Q0</div>
+        <div class="subtitle">Pago programado primer semana mes siguiente</div>
+      </div>
+      <div class="card">
+        <h3>Hoy</h3>
+        <div class="row">
+          <span class="label">Ventas hoy</span>
+          <span class="value" id="a-vhoy">0</span>
+        </div>
+        <div class="row">
+          <span class="label">Ingreso hoy</span>
+          <span class="value" id="a-ihoy">Q0</span>
+        </div>
+        <div class="row">
+          <span class="label">Top vendedor hoy</span>
+          <span class="value" id="a-thoy">--</span>
+        </div>
+      </div>
+      <button class="btn secondary" id="a-logout">Cerrar sesión</button>
+    </div>
+
+    <div id="tab-vendedores" style="display:none;">
+      <div id="a-vendedores-list"></div>
+    </div>
+
+    <div id="tab-ventas" style="display:none;">
+      <div id="a-ventas-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
