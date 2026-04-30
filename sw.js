@@ -2,7 +2,7 @@
 // Cache estático básico para funcionamiento offline (UI).
 // La data de ventas SIEMPRE se pide a la API en tiempo real.
 
-const CACHE_VERSION = "helios-v1";
+const CACHE_VERSION = "helios-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

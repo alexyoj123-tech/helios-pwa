@@ -262,55 +262,35 @@ window.addEventListener("load", () => {
   }
 });
 
-// =================== DATOS DEMO ===================
+// =================== FALLBACK SIN DATOS ===================
+// Si la API falla, mostrar valores en cero — NO datos sintéticos
+// (evita confundir al vendedor real con cifras inventadas).
 function datosDemoVendedor() {
   return {
-    ventas_mes: 87,
-    comision_base: 1305,
+    ventas_mes: 0,
+    comision_base: 0,
     bono: 0,
-    bono_semanal: 100,
-    total_pagar: 1405,
-    ventas_semana: 18,
-    posicion: 3,
-    lider_semanal: "María L.",
-    historial: [
-      { fecha: "27/04", cliente_nombre: "Juan P.", producto: "Combo", comision: 30 },
-      { fecha: "27/04", cliente_nombre: "Ana M.", producto: "Música", comision: 15 },
-      { fecha: "26/04", cliente_nombre: "Carlos R.", producto: "Combo", comision: 30 },
-      { fecha: "25/04", cliente_nombre: "Lucía Q.", producto: "Video", comision: 15 },
-    ],
-    ranking: [
-      { id: 5, nombre_completo: "María López", ventas: 156, comisiones: 2340 },
-      { id: 7, nombre_completo: "Pedro García", ventas: 142, comisiones: 2130 },
-      { id: 1, nombre_completo: "Demo Usuario", ventas: 87, comisiones: 1305 },
-      { id: 3, nombre_completo: "Sofía Martínez", ventas: 64, comisiones: 960 },
-      { id: 9, nombre_completo: "Diego Torres", ventas: 41, comisiones: 615 },
-    ],
+    bono_semanal: 0,
+    total_pagar: 0,
+    ventas_semana: 0,
+    posicion: null,
+    lider_semanal: "—",
+    historial: [],
+    ranking: [],
   };
 }
 
 function datosDemoAdmin() {
   return {
-    ingreso_mes: 24750,
-    ventas_mes: 312,
-    ganancia_neta: 17310,
-    comisiones_mes: 5440,
-    ventas_hoy: 12,
-    ingreso_hoy: 870,
-    top_hoy: "María López (5)",
-    vendedores: [
-      { nombre_completo: "María López", ventas_mes: 156, comisiones_mes: 2340, estado: "activo" },
-      { nombre_completo: "Pedro García", ventas_mes: 142, comisiones_mes: 2130, estado: "activo" },
-      { nombre_completo: "Sofía Martínez", ventas_mes: 64, comisiones_mes: 960, estado: "activo" },
-      { nombre_completo: "Diego Torres", ventas_mes: 41, comisiones_mes: 615, estado: "activo" },
-      { nombre_completo: "Carla Mendez", ventas_mes: 8, comisiones_mes: 120, estado: "pausado" },
-    ],
-    ventas_recientes: [
-      { fecha: "Hoy 18:42", cliente_nombre: "Juan Pérez", vendedor_nombre: "María López", producto: "Combo", monto: 90 },
-      { fecha: "Hoy 17:15", cliente_nombre: "Ana Quej", vendedor_nombre: "Pedro García", producto: "Música", monto: 50 },
-      { fecha: "Hoy 16:03", cliente_nombre: "Cliente directo", vendedor_nombre: null, producto: "Combo", monto: 90 },
-      { fecha: "Hoy 14:20", cliente_nombre: "Luis Cab", vendedor_nombre: "María López", producto: "Video", monto: 50 },
-    ],
+    ingreso_mes: 0,
+    ventas_mes: 0,
+    ganancia_neta: 0,
+    comisiones_mes: 0,
+    ventas_hoy: 0,
+    ingreso_hoy: 0,
+    top_hoy: "—",
+    vendedores: [],
+    ventas_recientes: [],
   };
 }
 
